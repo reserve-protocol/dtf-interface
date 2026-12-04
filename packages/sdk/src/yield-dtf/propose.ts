@@ -275,13 +275,14 @@ export function prepareYieldDtfSetPrimeBasket(params: YieldDtfSetPrimeBasketPara
   });
 }
 
-export function prepareYieldDtfRefreshBasket(params: Target): ContractCall {
+/** `skipTradingDelay` needs a 4.3.0+ BasketHandler; without it the new basket waits the full tradingDelay before it trades. */
+export function prepareYieldDtfRefreshBasket(params: Target & { readonly skipTradingDelay?: boolean }): ContractCall {
   return prepareContractCall({
     chainId: params.chainId,
     address: getAddress(params.address),
     abi: basketHandlerAbi,
     functionName: "refreshBasket",
-    args: [],
+    args: params.skipTradingDelay ? [true] : [],
   });
 }
 

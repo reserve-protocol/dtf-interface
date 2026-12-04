@@ -726,6 +726,19 @@ export const basketHandlerAbi = [
     type: "function",
   },
   {
+    inputs: [
+      {
+        internalType: "bool",
+        name: "skipTradingDelay",
+        type: "bool",
+      },
+    ],
+    name: "refreshBasket",
+    outputs: [],
+    stateMutability: "nonpayable",
+    type: "function",
+  },
+  {
     inputs: [],
     name: "reweightable",
     outputs: [

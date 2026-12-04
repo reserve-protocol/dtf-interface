@@ -55,6 +55,17 @@ describe("yield DTF proposal builders", () => {
     expect(refresh.contract.functionName).toBe("refreshBasket");
   });
 
+  it("encodes refreshBasket() by default and refreshBasket(true) to skip the trading delay", () => {
+    const withDelay = prepareYieldDtfRefreshBasket({ chainId: 1, address: MAIN });
+    const skipDelay = prepareYieldDtfRefreshBasket({ chainId: 1, address: MAIN, skipTradingDelay: true });
+
+    expect(withDelay.data).toBe("0x8a55015b");
+    expect(prepareYieldDtfRefreshBasket({ chainId: 1, address: MAIN, skipTradingDelay: false }).data).toBe(
+      "0x8a55015b",
+    );
+    expect(skipDelay.data).toBe("0x1a8e6e6c" + "1".padStart(64, "0"));
+  });
+
   it("rejects setPrimeBasket with mismatched erc20s and targetAmounts", () => {
     expect(() =>
       prepareYieldDtfSetPrimeBasket({

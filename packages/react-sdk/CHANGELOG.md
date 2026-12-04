@@ -1,5 +1,12 @@
 # @reserve-protocol/react-sdk
 
+## 0.9.0
+
+### Patch Changes
+
+- Updated dependencies [aeded4a]
+  - @reserve-protocol/sdk@0.9.0
+
 ## 0.8.2
 
 ### Patch Changes

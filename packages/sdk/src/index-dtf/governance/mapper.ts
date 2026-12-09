@@ -39,6 +39,7 @@ type SubgraphIndexDtfProposalSummary = {
   readonly quorumVotes: string;
   readonly voteStart: string;
   readonly voteEnd: string;
+  readonly originalVoteEnd?: string | null;
   readonly executionBlock?: string | null;
   readonly creationBlock: string;
   readonly proposer: {
@@ -82,6 +83,7 @@ export function mapIndexDtfProposalSummary(
   const executionETA = toOptionalNumber(proposal.executionETA);
   const executionTime = toOptionalNumber(proposal.executionTime);
   const executionBlock = toOptionalNumber(proposal.executionBlock);
+  const originalVoteEnd = toOptionalNumber(proposal.originalVoteEnd);
   const isOptimistic = !!proposal.isOptimistic;
   const optimistic = mapOptimisticProposalContext(proposal);
   const vetoThreshold = optimistic?.vetoThreshold ?? mapOptionalBigInt(proposal.vetoThreshold);
@@ -101,6 +103,7 @@ export function mapIndexDtfProposalSummary(
     creationBlock: Number(proposal.creationBlock),
     voteStart: Number(proposal.voteStart),
     voteEnd: Number(proposal.voteEnd),
+    ...(originalVoteEnd === undefined ? {} : { originalVoteEnd }),
     voteTokenDecimals: decimals,
     quorumVotes: mapAmount(proposal.quorumVotes, decimals),
     forWeightedVotes: mapAmount(proposal.forWeightedVotes, decimals),
@@ -160,6 +163,7 @@ export function mapIndexDtfProposalVotingSnapshot(
   const optimistic = mapOptimisticProposalContext(proposal);
   const vetoThreshold = optimistic?.vetoThreshold ?? mapOptionalBigInt(proposal.vetoThreshold);
   const decimals = proposal.governance.token.token.decimals;
+  const originalVoteEnd = toOptionalNumber(proposal.originalVoteEnd);
 
   return {
     id: proposal.id,
@@ -171,6 +175,7 @@ export function mapIndexDtfProposalVotingSnapshot(
     ...(optimistic === undefined ? {} : { optimistic }),
     voteStart: Number(proposal.voteStart),
     voteEnd: Number(proposal.voteEnd),
+    ...(originalVoteEnd === undefined ? {} : { originalVoteEnd }),
     voteTokenDecimals: decimals,
     quorumVotes: mapAmount(proposal.quorumVotes, decimals),
     forWeightedVotes: mapAmount(proposal.forWeightedVotes, decimals),

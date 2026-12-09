@@ -202,6 +202,7 @@ query GetIndexDtfProposals($governanceIds: [ID!]!, $limit: Int = 100) {
       quorumVotes
       voteStart
       voteEnd
+      originalVoteEnd
       executionBlock
       creationBlock
       proposer {
@@ -246,6 +247,7 @@ query GetAllIndexDtfProposals($limit: Int = 100, $offset: Int = 0, $where: Propo
     quorumVotes
     voteStart
     voteEnd
+    originalVoteEnd
     executionBlock
     creationBlock
     proposer {
@@ -338,6 +340,7 @@ query GetIndexDtfProposal($proposalId: ID!, $dtfId: ID!) {
     creationTime
     voteStart
     voteEnd
+    originalVoteEnd
     queueBlock
     queueTxnHash
     queueTime
@@ -416,6 +419,7 @@ query GetIndexDtfProposalVotingSnapshot($proposalId: ID!) {
     optimisticSnapshotSupply
     voteStart
     voteEnd
+    originalVoteEnd
     forWeightedVotes
     againstWeightedVotes
     abstainWeightedVotes

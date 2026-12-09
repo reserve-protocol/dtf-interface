@@ -1,6 +1,6 @@
 {
   "name": "@reserve-protocol/sdk",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Core TypeScript SDK for DTF interface integrations.",
   "keywords": [
     "dtf",

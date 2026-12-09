@@ -295,6 +295,7 @@ export function mergeProposalVotingSnapshot(
     state: votingSnapshot.state,
     voteStart: votingSnapshot.voteStart,
     voteEnd: votingSnapshot.voteEnd,
+    ...(votingSnapshot.originalVoteEnd === undefined ? {} : { originalVoteEnd: votingSnapshot.originalVoteEnd }),
     quorumVotes: keepDetailThreshold ? proposal.quorumVotes : votingSnapshot.quorumVotes,
     forWeightedVotes: votingSnapshot.forWeightedVotes,
     againstWeightedVotes: votingSnapshot.againstWeightedVotes,

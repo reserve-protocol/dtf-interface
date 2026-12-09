@@ -50,6 +50,16 @@ describe("mergeProposalVotingSnapshot", () => {
     expect(merged.id).toBe("42");
   });
 
+  it("carries a late-quorum extension from the snapshot", () => {
+    const extended = { ...snapshot, voteEnd: 300, originalVoteEnd: 200 } as IndexDtfProposalVotingSnapshot;
+
+    const merged = mergeProposalVotingSnapshot(baseProposal, extended);
+
+    expect(merged.voteEnd).toBe(300);
+    expect(merged.originalVoteEnd).toBe(200);
+    expect(mergeProposalVotingSnapshot(baseProposal, snapshot)).not.toHaveProperty("originalVoteEnd");
+  });
+
   it("keeps the detail thresholds for optimistic proposals with no votes yet", () => {
     const optimisticProposal = {
       ...baseProposal,

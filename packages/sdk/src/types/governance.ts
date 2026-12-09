@@ -213,6 +213,8 @@ export type IndexDtfProposalSummary = {
   readonly creationBlock: number;
   readonly voteStart: number;
   readonly voteEnd: number;
+  /** Vote end before the governor extended it for a late quorum; absent when the proposal was never extended. */
+  readonly originalVoteEnd?: number;
   readonly executionETA?: number;
   readonly executionTime?: number;
   readonly executionBlock?: number;
@@ -250,6 +252,8 @@ export type IndexDtfProposalVotingSnapshot = {
   readonly state: ProposalState;
   readonly voteStart: number;
   readonly voteEnd: number;
+  /** Vote end before the governor extended it for a late quorum; absent when the proposal was never extended. */
+  readonly originalVoteEnd?: number;
   readonly quorumVotes: Amount;
   readonly forWeightedVotes: Amount;
   readonly againstWeightedVotes: Amount;

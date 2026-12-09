@@ -3156,6 +3156,14 @@ export type Proposal_Filter = {
   optimisticSnapshot_not?: InputMaybe<Scalars['BigInt']['input']>;
   optimisticSnapshot_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
   or?: InputMaybe<Array<InputMaybe<Proposal_Filter>>>;
+  originalVoteEnd?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_gt?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_gte?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
+  originalVoteEnd_lt?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_lte?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_not?: InputMaybe<Scalars['BigInt']['input']>;
+  originalVoteEnd_not_in?: InputMaybe<Array<Scalars['BigInt']['input']>>;
   proposer?: InputMaybe<Scalars['String']['input']>;
   proposer_?: InputMaybe<Delegate_Filter>;
   proposer_contains?: InputMaybe<Scalars['String']['input']>;
@@ -3410,6 +3418,7 @@ export type Proposal_OrderBy =
   | 'isOptimistic'
   | 'optimisticSnapshot'
   | 'optimisticSnapshotSupply'
+  | 'originalVoteEnd'
   | 'proposer'
   | 'proposer__address'
   | 'proposer__delegatedVotes'
@@ -5712,6 +5721,7 @@ export type TimelockOperation_OrderBy =
   | 'proposal__isOptimistic'
   | 'proposal__optimisticSnapshot'
   | 'proposal__optimisticSnapshotSupply'
+  | 'proposal__originalVoteEnd'
   | 'proposal__queueBlock'
   | 'proposal__queueTime'
   | 'proposal__queueTxnHash'
@@ -7447,6 +7457,7 @@ export type VoteDailySnapshot_OrderBy =
   | 'proposal__isOptimistic'
   | 'proposal__optimisticSnapshot'
   | 'proposal__optimisticSnapshotSupply'
+  | 'proposal__originalVoteEnd'
   | 'proposal__queueBlock'
   | 'proposal__queueTime'
   | 'proposal__queueTxnHash'
@@ -7646,6 +7657,7 @@ export type Vote_OrderBy =
   | 'proposal__isOptimistic'
   | 'proposal__optimisticSnapshot'
   | 'proposal__optimisticSnapshotSupply'
+  | 'proposal__originalVoteEnd'
   | 'proposal__queueBlock'
   | 'proposal__queueTime'
   | 'proposal__queueTxnHash'
@@ -7697,7 +7709,7 @@ export type GetIndexDtfProposalsQueryVariables = Exact<{
 }>;
 
 
-export type GetIndexDtfProposalsQuery = { governances: Array<{ id: string, proposalCount: string, proposals: Array<{ id: string, description: string, creationTime: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, forWeightedVotes: string, abstainWeightedVotes: string, againstWeightedVotes: string, executionETA?: string | null, executionTime?: string | null, quorumVotes: string, voteStart: string, voteEnd: string, executionBlock?: string | null, creationBlock: string, proposer: { address: string }, governance: { id: string, token: { id: string, token: { decimals: number } }, timelock: { id: string } } }> }> };
+export type GetIndexDtfProposalsQuery = { governances: Array<{ id: string, proposalCount: string, proposals: Array<{ id: string, description: string, creationTime: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, forWeightedVotes: string, abstainWeightedVotes: string, againstWeightedVotes: string, executionETA?: string | null, executionTime?: string | null, quorumVotes: string, voteStart: string, voteEnd: string, originalVoteEnd?: string | null, executionBlock?: string | null, creationBlock: string, proposer: { address: string }, governance: { id: string, token: { id: string, token: { decimals: number } }, timelock: { id: string } } }> }> };
 
 export type GetAllIndexDtfProposalsQueryVariables = Exact<{
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -7706,7 +7718,7 @@ export type GetAllIndexDtfProposalsQueryVariables = Exact<{
 }>;
 
 
-export type GetAllIndexDtfProposalsQuery = { proposals: Array<{ id: string, description: string, creationTime: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, forWeightedVotes: string, abstainWeightedVotes: string, againstWeightedVotes: string, forDelegateVotes: string, againstDelegateVotes: string, abstainDelegateVotes: string, executionETA?: string | null, executionTime?: string | null, quorumVotes: string, voteStart: string, voteEnd: string, executionBlock?: string | null, creationBlock: string, proposer: { address: string }, governance: { id: string, token: { id: string, token: { decimals: number } }, timelock: { id: string } } }> };
+export type GetAllIndexDtfProposalsQuery = { proposals: Array<{ id: string, description: string, creationTime: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, forWeightedVotes: string, abstainWeightedVotes: string, againstWeightedVotes: string, forDelegateVotes: string, againstDelegateVotes: string, abstainDelegateVotes: string, executionETA?: string | null, executionTime?: string | null, quorumVotes: string, voteStart: string, voteEnd: string, originalVoteEnd?: string | null, executionBlock?: string | null, creationBlock: string, proposer: { address: string }, governance: { id: string, token: { id: string, token: { decimals: number } }, timelock: { id: string } } }> };
 
 export type GetIndexDtfProposalGovernanceAddressesQueryVariables = Exact<{
   dtfId: Scalars['ID']['input'];
@@ -7723,7 +7735,7 @@ export type GetIndexDtfProposalQueryVariables = Exact<{
 }>;
 
 
-export type GetIndexDtfProposalQuery = { dtf?: { id: string, proxyAdmin: string, legacyAdmins: Array<string>, legacyAuctionApprovers: Array<string>, ownerGovernance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null, tradingGovernance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null, stToken?: { id: string, legacyGovernance: Array<string>, governance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null } | null } | null, proposal?: { id: string, txnHash: string, timelockId?: string | null, description: string, creationTime: string, voteStart: string, voteEnd: string, queueBlock?: string | null, queueTxnHash?: string | null, queueTime?: string | null, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, executionETA?: string | null, executionTime?: string | null, executionBlock?: string | null, creationBlock: string, cancellationTime?: string | null, calldatas?: Array<string> | null, targets?: Array<string> | null, forWeightedVotes: string, againstWeightedVotes: string, abstainWeightedVotes: string, quorumVotes: string, forDelegateVotes: string, abstainDelegateVotes: string, againstDelegateVotes: string, executionTxnHash?: string | null, proposer: { address: string }, votes: Array<{ choice: VoteChoice, weight: string, voter: { address: string } }>, governance: { id: string, optimisticSelectorRegistry?: string | null, token: { id: string, token: { decimals: number } }, timelock: { id: string, type: string } } } | null };
+export type GetIndexDtfProposalQuery = { dtf?: { id: string, proxyAdmin: string, legacyAdmins: Array<string>, legacyAuctionApprovers: Array<string>, ownerGovernance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null, tradingGovernance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null, stToken?: { id: string, legacyGovernance: Array<string>, governance?: { id: string, optimisticSelectorRegistry?: string | null, timelock: { id: string } } | null } | null } | null, proposal?: { id: string, txnHash: string, timelockId?: string | null, description: string, creationTime: string, voteStart: string, voteEnd: string, originalVoteEnd?: string | null, queueBlock?: string | null, queueTxnHash?: string | null, queueTime?: string | null, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, executionETA?: string | null, executionTime?: string | null, executionBlock?: string | null, creationBlock: string, cancellationTime?: string | null, calldatas?: Array<string> | null, targets?: Array<string> | null, forWeightedVotes: string, againstWeightedVotes: string, abstainWeightedVotes: string, quorumVotes: string, forDelegateVotes: string, abstainDelegateVotes: string, againstDelegateVotes: string, executionTxnHash?: string | null, proposer: { address: string }, votes: Array<{ choice: VoteChoice, weight: string, voter: { address: string } }>, governance: { id: string, optimisticSelectorRegistry?: string | null, token: { id: string, token: { decimals: number } }, timelock: { id: string, type: string } } } | null };
 
 export type GetIndexDtfProposalChallengeQueryVariables = Exact<{
   governanceId: Scalars['String']['input'];
@@ -7739,7 +7751,7 @@ export type GetIndexDtfProposalVotingSnapshotQueryVariables = Exact<{
 }>;
 
 
-export type GetIndexDtfProposalVotingSnapshotQuery = { proposal?: { id: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, voteStart: string, voteEnd: string, forWeightedVotes: string, againstWeightedVotes: string, abstainWeightedVotes: string, quorumVotes: string, governance: { id: string, token: { id: string, token: { decimals: number } } }, votes: Array<{ choice: VoteChoice, weight: string, voter: { address: string } }> } | null };
+export type GetIndexDtfProposalVotingSnapshotQuery = { proposal?: { id: string, state: ProposalState, isOptimistic?: boolean | null, vetoThreshold?: string | null, vetoThresholdVotes?: string | null, optimisticSnapshot?: string | null, optimisticSnapshotSupply?: string | null, voteStart: string, voteEnd: string, originalVoteEnd?: string | null, forWeightedVotes: string, againstWeightedVotes: string, abstainWeightedVotes: string, quorumVotes: string, governance: { id: string, token: { id: string, token: { decimals: number } } }, votes: Array<{ choice: VoteChoice, weight: string, voter: { address: string } }> } | null };
 
 export type GetIndexDtfDelegatesQueryVariables = Exact<{
   stToken: Scalars['ID']['input'];
@@ -8109,6 +8121,7 @@ export const GetIndexDtfProposalsDocument = new TypedDocumentString(`
       quorumVotes
       voteStart
       voteEnd
+      originalVoteEnd
       executionBlock
       creationBlock
       proposer {
@@ -8160,6 +8173,7 @@ export const GetAllIndexDtfProposalsDocument = new TypedDocumentString(`
     quorumVotes
     voteStart
     voteEnd
+    originalVoteEnd
     executionBlock
     creationBlock
     proposer {
@@ -8222,6 +8236,7 @@ export const GetIndexDtfProposalDocument = new TypedDocumentString(`
     creationTime
     voteStart
     voteEnd
+    originalVoteEnd
     queueBlock
     queueTxnHash
     queueTime
@@ -8327,6 +8342,7 @@ export const GetIndexDtfProposalVotingSnapshotDocument = new TypedDocumentString
     optimisticSnapshotSupply
     voteStart
     voteEnd
+    originalVoteEnd
     forWeightedVotes
     againstWeightedVotes
     abstainWeightedVotes

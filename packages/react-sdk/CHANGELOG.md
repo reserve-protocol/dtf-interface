@@ -1,5 +1,12 @@
 # @reserve-protocol/react-sdk
 
+## 0.10.1
+
+### Patch Changes
+
+- Updated dependencies [8032b3a]
+  - @reserve-protocol/sdk@0.10.1
+
 ## 0.10.0
 
 ### Patch Changes

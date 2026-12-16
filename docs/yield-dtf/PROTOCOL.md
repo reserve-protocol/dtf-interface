@@ -47,7 +47,7 @@ UUPS proxies throughout; every contract reports `version()` (current protocol 4.
 
 Most facade "reads" are `stateMutability: nonpayable` (callStatic pattern) — the SDK calls them via `simulateContract`/`eth_call`, never as transactions.
 
-**Addresses** (also in `packages/sdk/src/yield-dtf/config.ts`): FacadeRead mainnet `0x2C7c...0613`, base `0xeb20...3991`; FacadeAct mainnet `0xCa60...2d98`, base `0x72Be...42f5`; RSR mainnet `0x3206...5d70`, base `0xaB36...f64a`.
+**Addresses** (also in `packages/sdk/src/yield-dtf/config.ts`): FacadeRead mainnet `0x9d49...7470`, base `0xE414...87d9`; FacadeAct mainnet `0xCa60...2d98`, base `0x72Be...42f5`; RSR mainnet `0x3206...5d70`, base `0xaB36...f64a`.
 
 **Gotcha — `draftEra`**: `StRSR` has no public getter for it; Register (and now the SDK) reads storage slot `0x...0109` directly before calling `pendingUnstakings`.
 

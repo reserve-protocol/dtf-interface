@@ -10,8 +10,8 @@ export type YieldDtfChainId = 1 | 8453;
 export const yieldDtfChainIds = [1, 8453] as const satisfies readonly YieldDtfChainId[];
 
 export const FACADE_READ_ADDRESS: Record<YieldDtfChainId, Address> = {
-  1: "0x2C7ca56342177343A2954C250702Fd464f4d0613",
-  8453: "0xEb2071e9B542555E90E6e4E1F83fa17423583991",
+  1: "0x9d49b363d492725412bf8350bBb525B7a80a7470",
+  8453: "0xE41416d8dC94ac1F6d12282d6D46B714F39a87d9",
 };
 
 export const FACADE_ACT_ADDRESS: Record<YieldDtfChainId, Address> = {

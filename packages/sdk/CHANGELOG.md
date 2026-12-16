@@ -1,5 +1,11 @@
 # @reserve-protocol/sdk
 
+## 0.10.1
+
+### Patch Changes
+
+- 8032b3a: Read Yield DTF prices and quotes from the Facade owned by the protocol multisig (`FACADE_READ_ADDRESS`) instead of the older Facade owned by a deployer account. Both route every function the SDK calls to the same facet.
+
 ## 0.10.0
 
 ### Minor Changes

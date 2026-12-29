@@ -59,6 +59,15 @@ describe("shared governor calls", () => {
     }
   });
 
+  it("hashes a hex-looking description as literal text in governor calls", () => {
+    const hexDescription = {
+      ...proposal,
+      description: "0xaffdf1b2f141cb62ca34489e97d44cdbbbbec6538008194ed1596a381a2cf18e",
+    };
+    const call = prepareGovernorQueue({ chainId: 8453, proposal: hexDescription });
+    expect(call.contract.args[3]).toBe("0x41b8f34c60a9d077ba824d5d73b110875343c1417b320b1ea04d0db2189a2efe");
+  });
+
   it("rejects invalid vote support values", () => {
     expect(() => prepareGovernorVote({ chainId: 1, governor: GOVERNOR, proposalId: 42n, support: 3 })).toThrow(
       "support must be 0, 1, or 2",

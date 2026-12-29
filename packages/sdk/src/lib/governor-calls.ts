@@ -6,7 +6,7 @@ import {
   keccak256,
   pad,
   parseAbiParameters,
-  toBytes,
+  stringToBytes,
   zeroHash,
   type Address,
   type Hex,
@@ -209,7 +209,7 @@ export function prepareGovernorCancel(params: GovernorProposalParams) {
 }
 
 export function hashProposalDescription(description: string): Hex {
-  return keccak256(toBytes(description));
+  return keccak256(stringToBytes(description));
 }
 
 const TIMELOCK_OPERATION_PARAMS = parseAbiParameters("address[], uint256[], bytes[], bytes32, bytes32");
@@ -277,7 +277,7 @@ export function prepareTimelockCancel(params: {
 
 function getGovernorTimelockSalt(governor: Address, description: string): Hex {
   const governorBytes = hexToBytes(pad(getAddress(governor).toLowerCase() as Hex, { size: 32, dir: "right" }));
-  const descriptionHashBytes = hexToBytes(keccak256(toBytes(description)));
+  const descriptionHashBytes = hexToBytes(hashProposalDescription(description));
   const saltBytes = new Uint8Array(32);
 
   for (let i = 0; i < saltBytes.length; i++) {
